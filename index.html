@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icon Cloner Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">🎨 IconCloner</span>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">🌙</button>
+    <button class="icon-btn" onclick="clearAll()" title="Clear all tabs">🗑</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="logo-tag">✦ Icon Studio</div>
+    <h1>Clone &amp; Download</h1>
+    <p>Upload → 4 icon clones → rename · zoom · copy · download</p>
+  </header>
+
+  <!-- Drop Zone -->
+  <div class="drop-zone" id="dropZone">
+    <div class="drop-icon">🖼</div>
+    <h3>Drop images here</h3>
+    <p>PNG, JPG, WEBP, GIF — multiple files supported</p>
+    <div class="upload-btn-row">
+      <button class="btn-upload" id="uploadBtn">📁 Choose Files</button>
+      <button class="btn-paste" id="pasteBtn">📋 Paste Image</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple="" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0">
+  </div>
+
+  <!-- Tabs Section -->
+  <div id="tabsSection">
+    <div class="tabs-top" id="tabBar">
+      <button class="tab-add" id="addTabBtn" title="Add more images">＋</button>
+    </div>
+    <div id="tabPanels"></div>
+  </div>
+</div>
+
+<!-- Zoom Modal -->
+<div class="modal-overlay" id="zoomModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-img" id="modalImg" src="" alt="">
+    <div class="modal-name" id="modalName"></div>
+  </div>
+</div>
+
+<input type="file" id="addFileInput" accept="image/*" multiple="" style="position:absolute;opacity:0;pointer-events:none;width:0;height:0">
+<div class="toast" id="toast"></div>
+
+
+
+
+<script src="script.js" defer=""></script></body></html>
